@@ -1,0 +1,41 @@
+# Builds, tests and lints a library, replays its proofs, and checks that the tests use every
+# definition. Every library calls this workflow.
+name: Library CI
+
+on:
+  workflow_call:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: library
+        run: echo "name=$(sed -n 's/^name = "\(.*\)"/\1/p' lakefile.toml | head -1)" >> "$GITHUB_OUTPUT"
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          build-args: --wfail
+          test: true
+          lint: true
+          leanchecker: true
+          leanchecker-args: ${{ steps.library.outputs.name }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: moenarch-research/moenarch-research.github.io
+          path: .shared
+          sparse-checkout: tools
+      - name: Do the tests use every definition?
+        env:
+          LIBRARY: ${{ steps.library.outputs.name }}
+        run: lake env lean --run .shared/tools/coverage.lean "$LIBRARY"

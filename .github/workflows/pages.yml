@@ -23,6 +23,7 @@ jobs:
       - run: |
           pip install --quiet -r requirements.txt
           python -m unittest
+          python -m unittest discover tools
           python pages.py hub site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
