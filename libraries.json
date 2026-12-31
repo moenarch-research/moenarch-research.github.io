@@ -70,6 +70,13 @@
       "modal-logic"
      ],
      "page": true
+    },
+    {
+     "repo": "conditional-logic",
+     "about": "What would have happened if …: the logics of Stalnaker and Lewis.",
+     "see": [
+      "modal-logic"
+     ]
     }
    ]
   },
@@ -175,6 +182,14 @@
       "free-logic"
      ],
      "page": true
+    },
+    {
+     "repo": "intuitionistic-logic",
+     "about": "A logic in which “A or B” may be claimed only if one can say which.",
+     "see": [
+      "proof-theory",
+      "modal-logic"
+     ]
     }
    ]
   },
@@ -258,14 +273,24 @@
      "repo": "choice-functions",
      "about": "Rational choice, voting, and Arrow’s impossibility theorem.",
      "see": [
-      "game-theory"
+      "game-theory",
+      "decision-theory"
      ]
     },
     {
      "repo": "game-theory",
      "about": "Nash equilibria, minimax, backward induction and repeated games.",
      "see": [
-      "choice-functions"
+      "choice-functions",
+      "decision-theory"
+     ]
+    },
+    {
+     "repo": "decision-theory",
+     "about": "Choosing under risk: expected utility, caution, and bets that lose in every case.",
+     "see": [
+      "game-theory",
+      "bayesian-networks"
      ]
     }
    ]
@@ -311,7 +336,8 @@
      "see": [
       "linear-logic",
       "satisfiability",
-      "first-order-completeness"
+      "first-order-completeness",
+      "intuitionistic-logic"
      ]
     },
     {
