@@ -32,7 +32,8 @@
      "about": "“It is provable that” as a modal operator, and Löb’s theorem.",
      "see": [
       "modal-logic",
-      "computable-inquiry"
+      "computable-inquiry",
+      "theories-of-truth"
      ],
      "page": true
     },
@@ -41,7 +42,8 @@
      "about": "Knowledge and belief, and the paradox that all truths are known if all can be known.",
      "see": [
       "dynamic-epistemic-logic",
-      "modal-logic"
+      "modal-logic",
+      "formal-epistemology"
      ],
      "page": true
     },
@@ -115,7 +117,7 @@
   },
   {
    "title": "Other logics",
-   "about": "What follows when one of the classical assumptions is given up.",
+   "about": "Systems that are older than classical logic, or give up one of its assumptions.",
    "libraries": [
     {
      "repo": "many-valued-logic",
@@ -160,6 +162,13 @@
      "about": "Names that may refer to nothing.",
      "see": [
       "many-valued-logic"
+     ]
+    },
+    {
+     "repo": "syllogistic",
+     "about": "Aristotle’s logic: every, no, some and not all, and why 24 of 256 patterns are valid.",
+     "see": [
+      "free-logic"
      ]
     }
    ]
@@ -224,6 +233,14 @@
      "see": [
       "satisfiability"
      ]
+    },
+    {
+     "repo": "formal-epistemology",
+     "about": "Evidence, agreement, juries, and beliefs that fit together.",
+     "see": [
+      "bayesian-networks",
+      "epistemic-logic"
+     ]
     }
    ]
   },
@@ -270,6 +287,14 @@
      "about": "What first-order axioms can and cannot say.",
      "see": [
       "computable-inquiry"
+     ]
+    },
+    {
+     "repo": "theories-of-truth",
+     "about": "The Liar, and what “true” can mean in a language that talks about itself.",
+     "see": [
+      "provability-logic",
+      "many-valued-logic"
      ]
     }
    ]

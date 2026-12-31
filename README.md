@@ -18,7 +18,7 @@ The sections Use, Scope, Related work, References and Checks come from the READM
 * Proofs of more than five lines are folded.
 * `/-- info: … -/ #guard_msgs in #eval …` shows the command with its answer. Lean checks the answer.
 * Names of the library become links, in code and in `` `backticks` ``.
-* `![what it shows](docs/name.svg)` on a line of its own puts a drawing into the page. Its colours can be the variables of [`style.css`](style.css), such as `var(--accent)`.
+* `![what it shows](docs/name.svg)` on a line of its own puts a drawing into the page. Its colours can be the variables of [`style.css`](style.css), such as `var(--accent)`. The style sheet sets the font, the colour and the centring of text in it; to change these for one text, use an inline `style`, not an attribute.
 * A block with the language `figure` draws a graph:
 
 ```
