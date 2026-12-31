@@ -291,7 +291,8 @@
      "see": [
       "choice-functions",
       "decision-theory"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "decision-theory",
