@@ -130,7 +130,7 @@
   },
   {
    "title": "Other logics",
-   "about": "Systems that are older than classical logic, or give up one of its assumptions.",
+   "about": "Systems that are older than classical logic, say more than it, or give up one of its assumptions.",
    "libraries": [
     {
      "repo": "many-valued-logic",
@@ -199,6 +199,14 @@
       "modal-logic"
      ],
      "page": true
+    },
+    {
+     "repo": "plural-logic",
+     "about": "Logic for “some things”: what a group does together, and what that lets one say.",
+     "see": [
+      "mereology",
+      "finite-axiomatizability"
+     ]
     }
    ]
   },
@@ -275,9 +283,19 @@
      "about": "Evidence, agreement, juries, and beliefs that fit together.",
      "see": [
       "bayesian-networks",
-      "epistemic-logic"
+      "epistemic-logic",
+      "belief-functions"
      ],
      "page": true
+    },
+    {
+     "repo": "belief-functions",
+     "about": "Degrees of belief from uncertain evidence: combining clues, updating, ranking.",
+     "see": [
+      "formal-epistemology",
+      "bayesian-networks",
+      "belief-revision"
+     ]
     }
    ]
   },
@@ -382,7 +400,8 @@
      "repo": "mereology",
      "about": "Parts, wholes, and when things have a sum.",
      "see": [
-      "grounding"
+      "grounding",
+      "plural-logic"
      ],
      "page": true
     },
