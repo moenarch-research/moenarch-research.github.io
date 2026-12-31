@@ -289,7 +289,8 @@
      "see": [
       "game-theory",
       "decision-theory"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "game-theory",
@@ -329,7 +330,8 @@
      "see": [
       "provability-logic",
       "first-order-completeness"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "finite-axiomatizability",
