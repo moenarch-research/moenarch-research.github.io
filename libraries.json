@@ -265,7 +265,8 @@
      "about": "The concepts and rules hidden in a table of objects and attributes.",
      "see": [
       "satisfiability"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "formal-epistemology",
