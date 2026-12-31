@@ -82,7 +82,8 @@
      "about": "Always, eventually and until, along one infinite run.",
      "see": [
       "computation-tree-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "computation-tree-logic",
