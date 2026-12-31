@@ -4,7 +4,7 @@
 
 Changes `lean-toolchain`, the revision of Mathlib in `lakefile.toml`, and the versions in the README. Then
 run `lake update` in the folder. With `--try` it only prepares a build with the new version: a library that
-gets Mathlib through another library of ours is given its own entry for Mathlib, which takes precedence.
+gets Mathlib through another library of ours is given its own entry for Mathlib. It comes last, because Lake prefers the versions of the last entry.
 """
 import re
 import sys
@@ -28,8 +28,8 @@ def lakefile(text, version, trial):
         raise ValueError("the library uses neither Mathlib nor a library of ours")
     if not trial:
         raise ValueError("release the library it depends on first, and enter that release in lakefile.toml")
-    first = next(i for i, p in enumerate(parts) if p.startswith("[[require]]"))
-    return "".join(parts[:first]) + MATHLIB.format(version) + "\n" + "".join(parts[first:])
+    last = max(i for i, p in enumerate(parts) if p.startswith("[[require]]"))
+    return "".join(parts[:last + 1]) + MATHLIB.format(version) + "\n" + "".join(parts[last + 1:])
 
 
 def readme(text, version):
