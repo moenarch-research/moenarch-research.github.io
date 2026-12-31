@@ -39,9 +39,10 @@ class Upgrade(unittest.TestCase):
         with self.assertRaises(ValueError):
             upgrade.lakefile(OURS, "v4.38.0", False)
 
-    def test_trial_puts_mathlib_first(self):
+    def test_trial_puts_mathlib_last(self):
         new = upgrade.lakefile(OURS, "v4.38.0", True)
-        self.assertLess(new.index('name = "mathlib"'), new.index('name = "ModalLogic"'))
+        self.assertLess(new.index('name = "ModalLogic"'), new.index('name = "mathlib"'))
+        self.assertLess(new.index('name = "mathlib"'), new.index("[[lean_lib]]"))
         self.assertIn('rev = "v0.1.0"', new)
 
     def test_unknown_library(self):
