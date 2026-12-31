@@ -33,7 +33,8 @@
      "see": [
       "modal-logic",
       "computable-inquiry",
-      "theories-of-truth"
+      "theories-of-truth",
+      "arithmetic-bridge"
      ],
      "page": true
     },
@@ -351,7 +352,8 @@
      "about": "Questions a computer can settle, settle in the limit, or never settle.",
      "see": [
       "provability-logic",
-      "first-order-completeness"
+      "first-order-completeness",
+      "arithmetic-bridge"
      ],
      "page": true
     },
@@ -368,7 +370,8 @@
      "about": "The Liar, and what “true” can mean in a language that talks about itself.",
      "see": [
       "provability-logic",
-      "many-valued-logic"
+      "many-valued-logic",
+      "arithmetic-bridge"
      ],
      "page": true
     },
@@ -391,6 +394,15 @@
       "computable-inquiry"
      ],
      "page": true
+    },
+    {
+     "repo": "arithmetic-bridge",
+     "about": "What Peano arithmetic can and cannot prove about its own proofs, decided by Lean.",
+     "see": [
+      "provability-logic",
+      "computable-inquiry",
+      "theories-of-truth"
+     ]
     }
    ]
   },
