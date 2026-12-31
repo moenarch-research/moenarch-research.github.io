@@ -115,7 +115,8 @@
      "about": "The instant of change, Zeno sequences and Thomson’s lamp.",
      "see": [
       "lorentzian-geometry"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "lorentzian-geometry",
@@ -136,7 +137,8 @@
      "see": [
       "fuzzy-logic",
       "paraconsistent-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "fuzzy-logic",
