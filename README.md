@@ -6,7 +6,7 @@ The web pages of the [moenarch-research](https://github.com/moenarch-research) L
 
 1. The file `<Lib>Test/Tour.lean` contains the text and the examples. `lake test` compiles it, so an example on the page cannot break unnoticed.
 2. The workflow `.github/workflows/pages.yml` of the library calls [`library-pages.yml`](.github/workflows/library-pages.yml) here. A pull request only builds the page. A push to `main` also deploys it.
-3. The library has an entry in [`libraries.json`](libraries.json). It appears on the start page, with links to its neighbours.
+3. The library has an entry in [`libraries.json`](libraries.json), with `"page": true` once its page is live. It appears on the start page, with links to its neighbours.
 
 The sections Use, Scope, Related work, References and Checks come from the README of the library. The page with all definitions and theorems is read from the source files.
 
