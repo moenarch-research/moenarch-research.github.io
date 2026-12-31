@@ -209,7 +209,8 @@ class Code:
             text = esc(v)
             if t == "name":
                 goal = self.target("." * (i > 0 and merged[i - 1][1].endswith(".")) + v)
-                if goal and goal != here:
+                command = i > 0 and merged[i - 1][1].endswith("#")  # `#eval` is not a name
+                if goal and goal != here and not command:
                     text = f'<a href="{self.base}#{esc(goal)}">{text}</a>'
                 out.append(text)
                 continue

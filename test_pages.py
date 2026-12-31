@@ -98,6 +98,8 @@ class Reading(unittest.TestCase):
         self.assertIsNone(code.target(".box"))
         self.assertNotIn("<a", code.html("f (.box p)"))
         self.assertEqual(code.target("h.four"), "Lib.four")
+        self.assertNotIn("<a", code.html("#four x"))
+        self.assertIn("<a", code.html("four x"))
         self.assertIsNone(pages.Code(["Lib.A.box", "Lib.B.box"]).target("box"))
 
 

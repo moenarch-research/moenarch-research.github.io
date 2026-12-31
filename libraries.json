@@ -281,7 +281,8 @@
      "repo": "computable-inquiry",
      "about": "Questions a computer can settle, settle in the limit, or never settle.",
      "see": [
-      "provability-logic"
+      "provability-logic",
+      "first-order-completeness"
      ]
     },
     {
@@ -297,6 +298,23 @@
      "see": [
       "provability-logic",
       "many-valued-logic"
+     ]
+    },
+    {
+     "repo": "proof-theory",
+     "about": "What proofs look like: sequent calculi, cut, interpolation and proof search.",
+     "see": [
+      "linear-logic",
+      "satisfiability",
+      "first-order-completeness"
+     ]
+    },
+    {
+     "repo": "first-order-completeness",
+     "about": "Gödel’s completeness theorem: what is true in all models can be proved.",
+     "see": [
+      "proof-theory",
+      "computable-inquiry"
      ]
     }
    ]
