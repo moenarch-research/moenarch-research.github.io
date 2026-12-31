@@ -242,7 +242,8 @@
      "about": "Entropy, mutual information, and the limits of coding.",
      "see": [
       "bayesian-networks"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "bayesian-networks",
@@ -258,7 +259,8 @@
      "about": "Interventions, counterfactuals, and what data can identify.",
      "see": [
       "bayesian-networks"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "formal-concept-analysis",
@@ -338,7 +340,8 @@
      "about": "What first-order axioms can and cannot say.",
      "see": [
       "computable-inquiry"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "theories-of-truth",
