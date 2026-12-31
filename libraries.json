@@ -250,7 +250,8 @@
      "see": [
       "causal-models",
       "finite-information"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "causal-models",
@@ -318,7 +319,8 @@
      "about": "A verified solver for propositional logic, resolution, and minimal conflicts.",
      "see": [
       "formal-concept-analysis"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "computable-inquiry",
@@ -375,7 +377,8 @@
      "about": "Parts, wholes, and when things have a sum.",
      "see": [
       "grounding"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "grounding",
