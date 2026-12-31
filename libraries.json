@@ -171,7 +171,8 @@
      "about": "Aristotle’s logic: every, no, some and not all, and why 24 of 256 patterns are valid.",
      "see": [
       "free-logic"
-     ]
+     ],
+     "page": true
     }
    ]
   },
@@ -242,7 +243,8 @@
      "see": [
       "bayesian-networks",
       "epistemic-logic"
-     ]
+     ],
+     "page": true
     }
    ]
   },
@@ -298,7 +300,8 @@
      "see": [
       "provability-logic",
       "many-valued-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "proof-theory",
