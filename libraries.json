@@ -32,7 +32,8 @@
      "see": [
       "modal-logic",
       "computable-inquiry"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "epistemic-logic",
@@ -40,14 +41,16 @@
      "see": [
       "dynamic-epistemic-logic",
       "modal-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "dynamic-epistemic-logic",
      "about": "How announcements and other events change what agents know.",
      "see": [
       "epistemic-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "deontic-logic",
@@ -82,7 +85,8 @@
      "see": [
       "linear-temporal-logic",
       "dynamic-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "dynamic-logic",
