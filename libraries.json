@@ -340,7 +340,8 @@
       "satisfiability",
       "first-order-completeness",
       "intuitionistic-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "first-order-completeness",
@@ -348,7 +349,8 @@
      "see": [
       "proof-theory",
       "computable-inquiry"
-     ]
+     ],
+     "page": true
     }
    ]
   },
