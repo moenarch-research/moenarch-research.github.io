@@ -134,7 +134,8 @@
      "about": "Degrees of truth between 0 and 1.",
      "see": [
       "many-valued-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "paraconsistent-logic",
@@ -157,7 +158,8 @@
      "about": "Premises as resources that are used up.",
      "see": [
       "relevant-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "free-logic",
