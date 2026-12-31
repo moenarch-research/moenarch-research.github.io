@@ -180,7 +180,8 @@
      "about": "Names that may refer to nothing.",
      "see": [
       "many-valued-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "syllogistic",
@@ -211,21 +212,24 @@
      "see": [
       "belief-revision",
       "argumentation"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "belief-revision",
      "about": "Giving up a belief, or taking in one that contradicts the others.",
      "see": [
       "nonmonotonic-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "argumentation",
      "about": "Which arguments can be defended when some attack others.",
      "see": [
       "nonmonotonic-logic"
-     ]
+     ],
+     "page": true
     }
    ]
   },
