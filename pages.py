@@ -473,7 +473,8 @@ def library(root, out, commit):
             f'<p class="facts"><a href="{reference_base}">Definitions and theorems</a> · <a href="{source}">Source on GitHub</a></p></header>')
     near = ""
     if entry and entry.get("see"):
-        links = ", ".join(f'<a href="/{r}/">{r}</a>' for r in entry["see"])
+        every = {x["repo"]: x for g in data["groups"] for x in g["libraries"]}
+        links = ", ".join(f'<a href="{home(every[r])}">{r}</a>' for r in entry["see"])
         near = f'<p>Neighbouring libraries: {links}.</p>'
     foot = (f'<footer>{near}<p>The Lean code in the tour is part of the library’s tests and is compiled in CI. '
             f'This page was built from <a href="{source}/commit/{commit}">{esc(commit[:7])}</a>.</p></footer>')
@@ -524,6 +525,11 @@ def reference(out, repo, lib, modules, code, blob, source, commit):
 # ---------------------------------------------------------------- the start page
 
 
+def home(entry):
+    """The page of a library, or its repository as long as it has no page."""
+    return f'/{entry["repo"]}/' if entry.get("page") else f'https://github.com/{ORG}/{entry["repo"]}'
+
+
 def hub(out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -531,7 +537,7 @@ def hub(out):
     md = MarkdownIt()
     groups = "".join(
         f'<section><h2 id="{slug(g["title"])}">{esc(g["title"])}</h2><p>{esc(g["about"])}</p><ul class="libraries">'
-        + "".join(f'<li><a href="/{x["repo"]}/">{esc(x["repo"])}</a> {md.renderInline(x["about"])}</li>' for x in g["libraries"])
+        + "".join(f'<li><a href="{home(x)}">{esc(x["repo"])}</a> {md.renderInline(x["about"])}</li>' for x in g["libraries"])
         + "</ul></section>" for g in data["groups"])
     toc = "".join(f'<li><a href="#{slug(g["title"])}">{esc(g["title"])}</a></li>' for g in data["groups"])
     nav = f'<nav class="side" aria-label="Contents"><a class="home" href="/">moenarch-research</a><ol>{toc}</ol><p><a href="https://github.com/{ORG}">On GitHub</a></p></nav>'

@@ -16,7 +16,8 @@
       "hybrid-logic",
       "kripke-categories",
       "epistemic-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "hybrid-logic",
