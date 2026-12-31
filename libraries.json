@@ -24,7 +24,8 @@
      "about": "Modal logic with names for worlds.",
      "see": [
       "modal-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "provability-logic",
