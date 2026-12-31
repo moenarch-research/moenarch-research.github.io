@@ -57,7 +57,8 @@
      "about": "Obligation and permission, conditional duties, and who brings something about.",
      "see": [
       "modal-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "kripke-categories",
