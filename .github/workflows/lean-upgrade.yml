@@ -1,0 +1,120 @@
+# Once a week: is there a new stable version of Lean and Mathlib? If so, build and test every library
+# with it, and report in one issue which libraries work unchanged. Nothing is changed in the libraries.
+name: New Lean version
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: A version to try, such as v4.38.0-rc2. Without it, the newest stable version.
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: lean-upgrade
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      version: ${{ steps.look.outputs.version }}
+      libraries: ${{ steps.look.outputs.libraries }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASKED: ${{ inputs.version }}
+        run: |
+          version="$ASKED"
+          if [ -z "$version" ]; then
+            version=$(git ls-remote --tags https://github.com/leanprover-community/mathlib4 'v4.*' |
+              grep -oE 'v4\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+            used=$(curl -fsS https://raw.githubusercontent.com/moenarch-research/modal-logic/main/lean-toolchain)
+            if [ "leanprover/lean4:$version" = "$used" ]; then echo "$version is in use"; exit 0; fi
+            known=$(gh issue list --state all --search "\"Lean $version\" in:title" --json title \
+              --jq "[.[] | select(.title == \"Lean $version\")] | length")
+            if [ "$known" != 0 ]; then echo "$version has an issue"; exit 0; fi
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "libraries=$(jq -c '[.groups[].libraries[].repo]' libraries.json)" >> "$GITHUB_OUTPUT"
+
+  try:
+    needs: look
+    if: needs.look.outputs.version != ''
+    name: ${{ matrix.library }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        library: ${{ fromJSON(needs.look.outputs.libraries) }}
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: moenarch-research/${{ matrix.library }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: .shared
+          sparse-checkout: tools
+      - env:
+          VERSION: ${{ needs.look.outputs.version }}
+        run: python3 .shared/tools/upgrade.py . "$VERSION" --try
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          lake-package-directory: .
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: lake update
+      - run: lake exe cache get
+      - run: lake build --wfail
+      - run: lake test
+
+  report:
+    needs: [look, try]
+    if: always() && needs.look.outputs.version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.look.outputs.version }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      LIBRARIES: ${{ needs.look.outputs.libraries }}
+      ASKED: ${{ inputs.version }}
+    steps:
+      - run: |
+          gh api --paginate "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" \
+            --jq '.jobs[] | [.name, .conclusion, .html_url] | @tsv' > jobs.tsv
+          {
+            echo "Every library was built and tested with Lean and Mathlib $VERSION ([run]($RUN))."
+            echo
+            jq -r '.[]' <<< "$LIBRARIES" | while read -r library; do
+              awk -F'\t' -v l="$library" '$1 == l {
+                if ($2 == "success") print "- [ ] " l ": works unchanged"
+                else print "- [ ] " l ": [" $2 "](" $3 ")" }' jobs.tsv
+            done
+            echo
+            echo "To upgrade a library: \`python3 tools/upgrade.py <folder> $VERSION\`, then \`lake update\` there and a pull request. Start with modal-logic and release it, because other libraries depend on it."
+          } > body.md
+          cat body.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$ASKED" ]; then gh issue create --title "Lean $VERSION" --body-file body.md; fi
