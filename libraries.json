@@ -1,0 +1,292 @@
+{
+ "title": "Lean libraries for logic, reasoning and decision",
+ "intro": [
+  "Small, separate libraries for [Lean 4](https://lean-lang.org), each on one subject and built on [Mathlib](https://leanprover-community.github.io). Lean is a programming language in which mathematical proofs are written down and checked by computer.",
+  "Every library has a tour that explains the subject with worked examples. The examples are part of the library’s tests."
+ ],
+ "groups": [
+  {
+   "title": "Necessity, knowledge and obligation",
+   "about": "Modal logics: what is true in all, some or the best possible worlds.",
+   "libraries": [
+    {
+     "repo": "modal-logic",
+     "about": "Possible worlds, the laws of necessity, and what they say about accessibility.",
+     "see": [
+      "hybrid-logic",
+      "kripke-categories",
+      "epistemic-logic"
+     ]
+    },
+    {
+     "repo": "hybrid-logic",
+     "about": "Modal logic with names for worlds.",
+     "see": [
+      "modal-logic"
+     ]
+    },
+    {
+     "repo": "provability-logic",
+     "about": "“It is provable that” as a modal operator, and Löb’s theorem.",
+     "see": [
+      "modal-logic",
+      "computable-inquiry"
+     ]
+    },
+    {
+     "repo": "epistemic-logic",
+     "about": "Knowledge and belief, and the paradox that all truths are known if all can be known.",
+     "see": [
+      "dynamic-epistemic-logic",
+      "modal-logic"
+     ]
+    },
+    {
+     "repo": "dynamic-epistemic-logic",
+     "about": "How announcements and other events change what agents know.",
+     "see": [
+      "epistemic-logic"
+     ]
+    },
+    {
+     "repo": "deontic-logic",
+     "about": "Obligation and permission, conditional duties, and who brings something about.",
+     "see": [
+      "modal-logic"
+     ]
+    },
+    {
+     "repo": "kripke-categories",
+     "about": "Possible-worlds models as a category, and their duality with algebras.",
+     "see": [
+      "modal-logic"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Time, programs and change",
+   "about": "Reasoning about what happens step by step, and about time itself.",
+   "libraries": [
+    {
+     "repo": "linear-temporal-logic",
+     "about": "Always, eventually and until, along one infinite run.",
+     "see": [
+      "computation-tree-logic"
+     ]
+    },
+    {
+     "repo": "computation-tree-logic",
+     "about": "The same for branching futures, with a verified model checker.",
+     "see": [
+      "linear-temporal-logic",
+      "dynamic-logic"
+     ]
+    },
+    {
+     "repo": "dynamic-logic",
+     "about": "What holds after a program has run, and Hoare logic.",
+     "see": [
+      "computation-tree-logic"
+     ]
+    },
+    {
+     "repo": "temporal-topology",
+     "about": "The instant of change, Zeno sequences and Thomson’s lamp.",
+     "see": [
+      "lorentzian-geometry"
+     ]
+    },
+    {
+     "repo": "lorentzian-geometry",
+     "about": "Light cones, boosts and the twin paradox in Minkowski space.",
+     "see": [
+      "temporal-topology"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Other logics",
+   "about": "What follows when one of the classical assumptions is given up.",
+   "libraries": [
+    {
+     "repo": "many-valued-logic",
+     "about": "More truth values than true and false.",
+     "see": [
+      "fuzzy-logic",
+      "paraconsistent-logic"
+     ]
+    },
+    {
+     "repo": "fuzzy-logic",
+     "about": "Degrees of truth between 0 and 1.",
+     "see": [
+      "many-valued-logic"
+     ]
+    },
+    {
+     "repo": "paraconsistent-logic",
+     "about": "Contradictions that do not imply everything.",
+     "see": [
+      "many-valued-logic",
+      "relevant-logic"
+     ]
+    },
+    {
+     "repo": "relevant-logic",
+     "about": "Implications whose two sides have to do with each other.",
+     "see": [
+      "paraconsistent-logic",
+      "linear-logic"
+     ]
+    },
+    {
+     "repo": "linear-logic",
+     "about": "Premises as resources that are used up.",
+     "see": [
+      "relevant-logic"
+     ]
+    },
+    {
+     "repo": "free-logic",
+     "about": "Names that may refer to nothing.",
+     "see": [
+      "many-valued-logic"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Reasoning under conflict and exceptions",
+   "about": "Conclusions that can be withdrawn, beliefs that change, and arguments that attack each other.",
+   "libraries": [
+    {
+     "repo": "nonmonotonic-logic",
+     "about": "Rules with exceptions: birds fly, but penguins do not.",
+     "see": [
+      "belief-revision",
+      "argumentation"
+     ]
+    },
+    {
+     "repo": "belief-revision",
+     "about": "Giving up a belief, or taking in one that contradicts the others.",
+     "see": [
+      "nonmonotonic-logic"
+     ]
+    },
+    {
+     "repo": "argumentation",
+     "about": "Which arguments can be defended when some attack others.",
+     "see": [
+      "nonmonotonic-logic"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Information, probability and cause",
+   "about": "Uncertainty in numbers, and what depends on what.",
+   "libraries": [
+    {
+     "repo": "finite-information",
+     "about": "Entropy, mutual information, and the limits of coding.",
+     "see": [
+      "bayesian-networks"
+     ]
+    },
+    {
+     "repo": "bayesian-networks",
+     "about": "Independence read off a directed graph.",
+     "see": [
+      "causal-models",
+      "finite-information"
+     ]
+    },
+    {
+     "repo": "causal-models",
+     "about": "Interventions, counterfactuals, and what data can identify.",
+     "see": [
+      "bayesian-networks"
+     ]
+    },
+    {
+     "repo": "formal-concept-analysis",
+     "about": "The concepts and rules hidden in a table of objects and attributes.",
+     "see": [
+      "satisfiability"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Choice and interaction",
+   "about": "Decisions of one agent, of a group, and of opponents.",
+   "libraries": [
+    {
+     "repo": "choice-functions",
+     "about": "Rational choice, voting, and Arrow’s impossibility theorem.",
+     "see": [
+      "game-theory"
+     ]
+    },
+    {
+     "repo": "game-theory",
+     "about": "Nash equilibria, minimax, backward induction and repeated games.",
+     "see": [
+      "choice-functions"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What can be proved and computed",
+   "about": "The power and the limits of formal methods.",
+   "libraries": [
+    {
+     "repo": "satisfiability",
+     "about": "A verified solver for propositional logic, resolution, and minimal conflicts.",
+     "see": [
+      "formal-concept-analysis"
+     ]
+    },
+    {
+     "repo": "computable-inquiry",
+     "about": "Questions a computer can settle, settle in the limit, or never settle.",
+     "see": [
+      "provability-logic"
+     ]
+    },
+    {
+     "repo": "finite-axiomatizability",
+     "about": "What first-order axioms can and cannot say.",
+     "see": [
+      "computable-inquiry"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Parts and grounds",
+   "about": "Two basic relations of metaphysics.",
+   "libraries": [
+    {
+     "repo": "mereology",
+     "about": "Parts, wholes, and when things have a sum.",
+     "see": [
+      "grounding"
+     ]
+    },
+    {
+     "repo": "grounding",
+     "about": "What holds in virtue of what, and whether it must come to an end.",
+     "see": [
+      "mereology"
+     ]
+    }
+   ]
+  }
+ ],
+ "outro": "## How the libraries are checked\n\nEach library is built with warnings as errors. A test makes sure that it uses only Lean’s three standard axioms and leaves no proof open. Before a release, independent proof checkers go through the library and everything that it uses.\n\nThat a proof is correct does not show that the definitions are the right ones. So the definitions were compared with the literature, and each library has tests for them. What a library does not cover is listed on its page.\n\nAll libraries are free to use under the Apache 2.0 licence."
+}
