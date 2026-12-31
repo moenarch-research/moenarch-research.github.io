@@ -36,7 +36,7 @@ A node has a place on a grid, a label, a note below it, and a class: `accent`, `
 
 Each library calls these workflows, so a change on `main` here takes effect in all of them.
 
-* [`library-ci.yml`](.github/workflows/library-ci.yml) builds with warnings as errors, runs the tests and the linters, and replays the proofs with `leanchecker`. Then [`tools/coverage.lean`](tools/coverage.lean) fails if a definition is used by no test. A definition counts as used if a test names it, or names something whose statement or body contains it.
+* [`library-ci.yml`](.github/workflows/library-ci.yml) builds with warnings as errors, runs the tests and the linters, and replays the proofs with `leanchecker`. Then [`tools/coverage.lean`](tools/coverage.lean) fails if a definition is used by no test. A definition counts as used if a test names it, or names something whose statement or body contains it. Definitions that occur only in proofs of tested theorems are listed and need no test.
 * [`library-verify.yml`](.github/workflows/library-verify.yml) runs `lake check --paranoid`.
 
 [`lean-upgrade.yml`](.github/workflows/lean-upgrade.yml) looks once a week for a new stable version of Lean and Mathlib, builds every library with it, and opens an issue with the results. [`tools/upgrade.py`](tools/upgrade.py) makes the change in a library.
