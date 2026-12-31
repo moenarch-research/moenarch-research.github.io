@@ -152,7 +152,8 @@
      "see": [
       "many-valued-logic",
       "relevant-logic"
-     ]
+     ],
+     "page": true
     },
     {
      "repo": "relevant-logic",
