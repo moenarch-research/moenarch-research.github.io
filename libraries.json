@@ -76,7 +76,8 @@
      "about": "What would have happened if …: the logics of Stalnaker and Lewis.",
      "see": [
       "modal-logic"
-     ]
+     ],
+     "page": true
     }
    ]
   },
@@ -191,7 +192,8 @@
      "see": [
       "proof-theory",
       "modal-logic"
-     ]
+     ],
+     "page": true
     }
    ]
   },
@@ -293,7 +295,8 @@
      "see": [
       "game-theory",
       "bayesian-networks"
-     ]
+     ],
+     "page": true
     }
    ]
   },
